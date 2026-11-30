@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engagement patterns: carer view</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* Cottagecore style reference: linen, meadow greens, serif type, soft shadows, ornament. */
+  :root {
+    --cloth: #faf6f0; --card-bg: #fffdf8; --ink: #3d3a34; --muted: #6f5d45;
+    --meadow: #5a8f5a; --wheat: #f5d75f; --wild-rose: #d4a0a0; --timber: #8b7355;
+    --meadow-wash: rgba(90,143,90,0.10); --line: rgba(139,115,85,0.20);
+    --shadow: 0 4px 10px rgba(90,143,90,0.20); --shadow-hover: 0 8px 20px rgba(90,143,90,0.30);
+    --warn-bg: #fbf1d2; --warn-ink: #6b4f00;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--ink); background-color: var(--cloth);
+    background-image: repeating-linear-gradient(90deg, rgba(139,115,85,0.025) 0 1px, transparent 1px 3px);
+    font: 17px/1.8 Lora, Georgia, "Songti SC", serif;
+  }
+  header {
+    background: var(--card-bg); padding: 16px 24px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+    border-bottom: 2px dashed rgba(90,143,90,0.30);
+  }
+  header h1 { font-size: 28px; line-height: 1.35; margin: 0; font-weight: 600; color: var(--meadow); }
+  nav.tabs { display: flex; gap: 8px; }
+  nav.tabs button, .pid, .btn {
+    font: inherit; cursor: pointer; border-radius: 999px; transition: transform 500ms ease-in-out, box-shadow 500ms ease-in-out, background-color 300ms;
+  }
+  nav.tabs button {
+    border: 1px solid var(--line); background: var(--card-bg); padding: 10px 22px; color: var(--timber);
+    font-size: 15px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; box-shadow: var(--shadow);
+  }
+  nav.tabs button.on { background: var(--meadow); color: var(--cloth); border-color: var(--meadow); }
+  nav.tabs button:hover, .pid:hover { transform: translateY(-2px) rotate(0.8deg); box-shadow: var(--shadow-hover); }
+  nav.tabs button:active, .pid:active { transform: rotate(0) scale(0.97); box-shadow: 0 2px 6px rgba(90,143,90,0.20); }
+  nav.tabs button:focus-visible, .pid:focus-visible { outline: 3px solid rgba(90,143,90,0.35); outline-offset: 2px; }
+  .wrap { display: grid; grid-template-columns: 240px 1fr; gap: 24px; padding: 24px; max-width: 1040px; margin: 0 auto; }
+  aside {
+    background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 16px;
+    align-self: start; position: sticky; top: 12px; box-shadow: var(--shadow);
+  }
+  aside h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--timber); margin: 8px 8px 8px; font-weight: 600; }
+  .pid {
+    display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 0; background: none;
+    padding: 8px 12px; color: var(--ink); font-size: 16px; margin-bottom: 2px;
+  }
+  .pid:hover { background: var(--meadow-wash); }
+  .pid.on { background: var(--meadow-wash); font-weight: 600; box-shadow: none; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+  .pid small { color: var(--muted); font-weight: 400; margin-left: auto; font-size: 14px; }
+  main { min-width: 0; }
+  .card {
+    position: relative; background: var(--card-bg); border: 1px solid rgba(90,143,90,0.12); border-radius: 24px;
+    padding: 40px 32px 28px; margin-bottom: 24px; box-shadow: var(--shadow); transition: transform 500ms ease-in-out, box-shadow 500ms ease-in-out;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+  /* Leaf ornament, top-left, on every card (the style marks it as required). */
+  .card::before {
+    content: ""; position: absolute; top: 12px; left: 12px; width: 24px; height: 24px; opacity: 0.7;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 20 C4 10 10 4 20 4 C20 14 14 20 4 20Z' fill='%235a8f5a'/%3E%3Cpath d='M4 20 L13 11' stroke='%23faf6f0' stroke-width='1.2' fill='none'/%3E%3C/svg%3E") no-repeat center / contain;
+  }
+  .card h3 { margin: 0 0 4px; font-size: 21px; line-height: 1.35; font-weight: 600; color: var(--meadow); }
+  .sub { color: var(--muted); font-size: 15px; line-height: 1.6; margin: 0 0 14px; }
+  .hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; }
+  @media (max-width: 900px) { .wrap, .hero, .grid2 { grid-template-columns: 1fr; } aside { position: static; } }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; color: var(--cloth);
+    font-weight: 600; font-size: 15px; letter-spacing: 0.02em;
+  }
+  .traits { color: var(--muted); font-size: 15px; margin-top: 8px; }
+  .change { border-left: 4px solid var(--wheat); background: var(--warn-bg); padding: 12px 16px; border-radius: 16px; margin: 10px 0; font-size: 16px; }
+  .change b { color: var(--warn-ink); }
+  .none { color: var(--muted); font-style: italic; }
+  .timeline { display: flex; align-items: flex-end; gap: 8px; overflow-x: auto; padding: 24px 4px 4px; }
+  .tv { display: flex; flex-direction: column; align-items: center; min-width: 46px; position: relative; }
+  .tv .bar { width: 36px; height: 44px; border-radius: 999px; }
+  .tv .lab { font-size: 14px; color: var(--muted); margin-top: 6px; }
+  .tv.shift::before { content: "change"; position: absolute; top: -20px; left: -6px; font-size: 13px; color: var(--warn-ink); font-weight: 600; }
+  .tv.shift .bar { outline: 2px dashed var(--wheat); outline-offset: 3px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; color: var(--muted); margin-top: 10px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 14px; height: 4px; border-radius: 2px; display: inline-block; }
+  .dev { display: grid; grid-template-columns: 64px 1fr; gap: 4px 12px; align-items: center; margin: 10px 0; font-size: 15px; }
+  .dev .most { grid-column: 2; font-size: 13px; color: var(--muted); }
+  .stack { display: flex; height: 16px; border-radius: 999px; overflow: hidden; background: var(--meadow-wash); }
+  .stack div { height: 100%; }
+  .note {
+    font-size: 15px; line-height: 1.6; color: var(--muted); background: var(--meadow-wash);
+    padding: 12px 16px; border-radius: 16px; margin-top: 12px;
+  }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px dashed var(--line); vertical-align: top; }
+  th { color: var(--timber); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em; }
+  td.num { font-variant-numeric: tabular-nums; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .cbar { display: grid; grid-template-columns: 150px 1fr 48px; gap: 10px; align-items: center; font-size: 14px; margin: 6px 0; }
+  .track { position: relative; height: 10px; background: var(--meadow-wash); border-radius: 999px; }
+  .track .mid { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--timber); }
+  .track .fill { position: absolute; top: 0; bottom: 0; border-radius: 999px; }
+  .kpi { font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--meadow); }
+  .kpi-l { font-size: 13px; color: var(--timber); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; }
+  .kgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-top: 10px; }
+  .kbox { border: 1px dashed rgba(139,115,85,0.35); border-radius: 16px; padding: 14px; background: var(--card-bg); }
+  .warnbox { background: var(--warn-bg); border: 1px solid rgba(245,215,95,0.6); color: var(--warn-ink); padding: 14px 18px; border-radius: 16px; font-size: 16px; box-shadow: var(--shadow); }
+  .hidden { display: none; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--meadow); font-size: 15px; font-weight: 600; }
+  ul li { margin-bottom: 4px; }
+  code { background: var(--meadow-wash); padding: 1px 6px; border-radius: 6px; font-size: 14px; }
+  h4 { font-size: 17px; color: var(--timber); font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    nav.tabs button:hover, .pid:hover, .card:hover { transform: none !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Engagement patterns</h1>
+  <nav class="tabs">
+    <button id="tab-person" class="on">Participant</button>
+    <button id="tab-pop">Population &amp; evidence</button>
+  </nav>
+</header>
+
+<div class="wrap">
+  <aside>
+    <h2>Participants</h2>
+    <div id="list"></div>
+    <div class="note" style="margin:10px 6px 4px">Pseudonymous IDs from the source dataset.</div>
+  </aside>
+  <main>
+    <section id="view-person"></section>
+    <section id="view-pop" class="hidden"></section>
+  </main>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+
+// ------------------------------------------------------------ helpers
+const $ = (s) => document.querySelector(s);
+const el = (tag, attrs = {}, html = "") => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (html) n.innerHTML = html;
+  return n;
+};
+const CL_COLOR = ["var(--c0)", "var(--c1)", "var(--c2)", "var(--c3)"];
+const CL_HEX = ["#5a8f5a", "#c99a2e", "#b86f6f", "#8b7355"];
+const FEAT = DATA.features.map(f => f.key);
+const FEAT_LABEL = Object.fromEntries(DATA.features.map(f => [f.key, f.label]));
+const FEAT_COLOR = { accuracy: "#8b7355", speed: "#5a8f5a", effort: "#b86f6f" };
+const DEVICES = ["TV", "Tablet", "Celular", "Papel"];
+const DEVICE_LABEL = { TV: "TV", Tablet: "Tablet", Celular: "Phone", Papel: "Paper" };
+const fmt = (x, d = 2) => (x === null || x === undefined || Number.isNaN(x)) ? "–" : Number(x).toFixed(d);
+const pct = (x) => (x === null || x === undefined || Number.isNaN(x)) ? "–" : Math.round(x * 100) + "%";
+
+// Population score distribution, to express each person's score on the same scale as the patterns.
+const allScores = DATA.participants.flatMap(p => p.visits.map(v => v.score));
+const sMean = allScores.reduce((a, b) => a + b, 0) / allScores.length;
+const sSd = Math.sqrt(allScores.reduce((a, b) => a + (b - sMean) ** 2, 0) / (allScores.length - 1));
+const zScore = (s) => (s - sMean) / sSd;
+
+// Mode of cluster ids over a list of visits.
+function modeCluster(visits) {
+  const counts = {};
+  visits.forEach(v => { if (v.dominant_cluster !== null) counts[v.dominant_cluster] = (counts[v.dominant_cluster] || 0) + 1; });
+  const best = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+  return best ? Number(best[0]) : null;
+}
+const clusterName = (id) => id === null ? "Not enough play yet" : DATA.clusters[id].name;
+
+// Describe a detected change in plain language.
+function describeChange(shift) {
+  const [a, b] = shift.between_sessions;
+  const parts = shift.changed.map(c => {
+    const word = (c.feature === "speed")
+      ? (c.direction === "up" ? "quicker" : "slower")
+      : (c.feature === "accuracy")
+        ? (c.direction === "up" ? "more accurate" : "less accurate")
+        : (c.direction === "up" ? "more attempts per round" : "fewer attempts per round");
+    return word;
+  });
+  return { title: `Between visit ${a} and visit ${b}`, body: "Play looked different afterwards: " + parts.join(", ") + "." };
+}
+
+// ------------------------------------------------------------ sidebar
+function renderList(selected) {
+  const list = $("#list");
+  list.innerHTML = "";
+  DATA.participants.forEach(p => {
+    const c = modeCluster(p.visits.slice(-3));
+    const btn = el("button", { class: "pid" + (p.id === selected ? " on" : ""), "data-id": p.id });
+    btn.innerHTML = `<span class="dot" style="background:${c === null ? "#cfc6b8" : CL_HEX[c]}"></span>${p.id}<small>${p.age ?? ""}</small>`;
+    btn.onclick = () => { state.id = p.id; renderList(p.id); renderPerson(); };
+    list.appendChild(btn);
+  });
+}
+
+// ------------------------------------------------------------ participant view
+const state = { id: DATA.participants[0].id };
+
+function timelineHTML(p) {
+  const shiftIdx = new Set(p.visits.map((v, i) => v.shift_before ? i : -1).filter(i => i >= 0));
+  return `<div class="timeline">` + p.visits.map((v, i) => {
+    const col = v.dominant_cluster === null ? "#e8e1d4" : CL_HEX[v.dominant_cluster];
+    return `<div class="tv ${shiftIdx.has(i) ? "shift" : ""}" title="Visit ${v.session}: ${clusterName(v.dominant_cluster)}">
+      <div class="bar" style="background:${col}"></div><div class="lab">${v.session}</div></div>`;
+  }).join("") + `</div>`;
+}
+
+function lineChartSVG(p) {
+  const W = 620, H = 260, pad = { l: 40, r: 16, t: 14, b: 30 };
+  const xs = p.visits.map(v => v.session);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs);
+  const X = (s) => pad.l + (x1 === x0 ? 0 : (s - x0) / (x1 - x0)) * (W - pad.l - pad.r);
+  const Y = (z) => pad.t + (1 - (Math.max(-2.5, Math.min(2.5, z)) + 2.5) / 5) * (H - pad.t - pad.b);
+  let g = "";
+  // gridlines at -2, 0, 2
+  [-2, 0, 2].forEach(z => {
+    g += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${Y(z)}" y2="${Y(z)}" stroke="${z === 0 ? "#b5ab9c" : "#e9e2d4"}" stroke-width="1"/>`;
+    g += `<text x="${pad.l - 6}" y="${Y(z) + 4}" font-size="11" text-anchor="end" fill="#6f5d45">${z > 0 ? "+" + z : z}</text>`;
+  });
+  // shift markers
+  p.visits.forEach((v, i) => {
+    if (v.shift_before) {
+      const x = X(v.session) - (i > 0 ? (X(v.session) - X(p.visits[i - 1].session)) / 2 : 0);
+      g += `<line x1="${x}" x2="${x}" y1="${pad.t}" y2="${H - pad.b}" stroke="#c99a2e" stroke-dasharray="4 3" stroke-width="2"/>`;
+    }
+  });
+  // score (baseline) as dashed grey
+  const scorePts = p.visits.map(v => `${X(v.session)},${Y(zScore(v.score))}`).join(" ");
+  g += `<polyline points="${scorePts}" fill="none" stroke="${"#9a9185"}" stroke-width="2" stroke-dasharray="5 4"/>`;
+  g += p.visits.map(v => `<circle cx="${X(v.session)}" cy="${Y(zScore(v.score))}" r="2.5" fill="#9a9185"/>`).join("");
+  // features
+  FEAT.forEach(f => {
+    const pts = p.visits.map(v => `${X(v.session)},${Y(v.profile[f])}`).join(" ");
+    g += `<polyline points="${pts}" fill="none" stroke="${FEAT_COLOR[f]}" stroke-width="2.5"/>`;
+    g += p.visits.map(v => `<circle cx="${X(v.session)}" cy="${Y(v.profile[f])}" r="3.5" fill="${FEAT_COLOR[f]}"/>`).join("");
+  });
+  // x labels
+  p.visits.forEach(v => g += `<text x="${X(v.session)}" y="${H - 10}" font-size="11" text-anchor="middle" fill="#6f5d45">${v.session}</text>`);
+  g += `<text x="${(pad.l + W - pad.r) / 2}" y="${H - 0}" font-size="11" text-anchor="middle" fill="#6f5d45">visit</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Pattern features across visits">${g}</svg>`;
+}
+
+function deviceHTML(p) {
+  return DEVICES.map(d => {
+    const rows = p.visits.flatMap(v => v.devices.filter(x => x.medio === d && x.cluster !== null));
+    if (!rows.length) return `<div class="dev"><div>${DEVICE_LABEL[d]}</div><div class="none">not used</div><div></div></div>`;
+    const counts = [0, 0, 0, 0];
+    rows.forEach(r => counts[r.cluster]++);
+    const total = rows.length;
+    const segs = counts.map((c, i) => c ? `<div style="width:${(c / total) * 100}%;background:${CL_HEX[i]}" title="${DATA.clusters[i].name}: ${c}"></div>` : "").join("");
+    const dominant = counts.indexOf(Math.max(...counts));
+    return `<div class="dev"><div>${DEVICE_LABEL[d]}</div><div class="stack">${segs}</div><div class="most">Most often: ${DATA.clusters[dominant].name}</div></div>`;
+  }).join("");
+}
+
+function renderPerson() {
+  const p = DATA.participants.find(x => x.id === state.id);
+  const recent = p.visits.slice(-3);
+  const cur = modeCluster(recent);
+  const curCl = cur === null ? null : DATA.clusters[cur];
+  const shifts = p.shifts;
+  const scoreRecent = recent.reduce((a, v) => a + v.score, 0) / recent.length;
+  const scoreFirst = p.visits.slice(0, 3).reduce((a, v) => a + v.score, 0) / 3;
+
+  // Recent changes: the detector needs 3 visits on each side of a change, so the last two visits
+  // can never be confirmed. Show them as "watch" rather than silently ignoring them.
+  const watch = (() => {
+    if (p.visits.length < 5) return "";
+    const prev = modeCluster(p.visits.slice(0, -2));
+    const last2 = p.visits.slice(-2).map(v => v.dominant_cluster);
+    const same = last2[0] !== null && last2[0] === last2[1];
+    if (!same || last2[0] === prev) return "";
+    return `<div class="change" style="border-left-color:#5a8f5a;background:#eef4ea">
+      <b style="color:#3d5f3d">Watch: the last two visits look different from earlier ones.</b>
+      It is too early to confirm a change. Two visits is not enough for the detector, so the next visit will show whether this holds.
+      Currently: <i>${clusterName(last2[0])}</i>, earlier most often <i>${clusterName(prev)}</i>.
+    </div>`;
+  })();
+
+  const shiftHTML = shifts.length
+    ? shifts.map(s => {
+        const d = describeChange({ between_sessions: s.between_sessions, changed: s.changed });
+        return `<div class="change"><b>${d.title}.</b> ${d.body}</div>`;
+      }).join("")
+    : `<p class="none">No clear change in play pattern across visits.</p>`;
+
+  const scoreNote = (() => {
+    const diff = scoreRecent - scoreFirst;
+    const word = Math.abs(diff) < 0.03 ? "about the same as" : (diff > 0 ? "higher than" : "lower than");
+    return `Total score in the last three visits is ${word} the first three visits (${pct(scoreRecent)} vs ${pct(scoreFirst)} correct).`;
+  })();
+
+  const moca = p.moca;
+  const mocaTxt = (arm) => arm && arm.pre !== null
+    ? `${arm.pre} → ${arm.post} (${(arm.post - arm.pre) >= 0 ? "+" : ""}${arm.post - arm.pre})` : "–";
+
+  $("#view-person").innerHTML = `
+    <div class="card hero">
+      <div>
+        <h3>Participant ${p.id}</h3>
+        <p class="sub">${p.age ? "Age " + p.age + " · " : ""}${p.education ? p.education + " · " : ""}${p.visits.length} visits</p>
+        <div class="pill" style="background:${cur === null ? "#b5ab9c" : CL_HEX[cur]}">Recent pattern: ${clusterName(cur)}</div>
+        ${curCl ? `<div class="traits">Looks like: ${curCl.traits.join(", ")}.</div>` : ""}
+        <div class="note">${scoreNote} A pattern change can happen with the score unchanged, and the score can move without a change in how play looks.</div>
+      </div>
+      <div>
+        <h3>Changes in how play looks</h3>
+        <p class="sub">Detected from the play logs. These describe a change in pattern, not a judgement of progress.</p>
+        ${shiftHTML}
+        ${watch}
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Pattern over visits</h3>
+      <p class="sub">Each bar is one visit, coloured by its most common pattern. Dashed outlines mark a detected change.</p>
+      ${timelineHTML(p)}
+      <div class="legend">${DATA.clusters.map(c => `<span><i class="sw" style="background:${CL_HEX[c.id]}"></i>${c.name}</span>`).join("")}</div>
+    </div>
+
+    <div class="card">
+      <h3>What is changing</h3>
+      <p class="sub">Each visit compared with the population average (0 = typical). Grey dashed line is the total score, for reference.</p>
+      ${lineChartSVG(p)}
+      <div class="legend">
+        ${FEAT.map(f => `<span><i class="sw" style="background:${FEAT_COLOR[f]}"></i>${FEAT_LABEL[f]}</span>`).join("")}
+        <span><i class="sw" style="background:#9a9185;height:2px"></i>Total score (baseline)</span>
+        <span><i class="sw" style="background:#c99a2e;height:2px"></i>Detected change</span>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Play by device</h3>
+        <p class="sub">Which pattern dominated each device across visits.</p>
+        ${deviceHTML(p)}
+        <div class="legend">${DATA.clusters.map(c => `<span><i class="sw" style="background:${CL_HEX[c.id]}"></i>${c.name}</span>`).join("")}</div>
+      </div>
+      <div class="card">
+        <h3>Clinical screening (context)</h3>
+        <p class="sub">MoCA pre → post for each arm. Shown for context only. It is not used to build the patterns.</p>
+        <table>
+          <tr><th>Arm</th><th>Pre → post</th></tr>
+          <tr><td>Cogni-TV (TV)</td><td class="num">${mocaTxt(moca.tv)}</td></tr>
+          <tr><td>Paper</td><td class="num">${mocaTxt(moca.paper)}</td></tr>
+        </table>
+      </div>
+    </div>
+    <p class="note">This dashboard supports care conversations. It does not diagnose, and it should not replace clinical assessment. Patterns are descriptive; check them against what you see day to day.</p>
+  `;
+}
+
+// ------------------------------------------------------------ population view
+function centroidBars(c) {
+  return FEAT.map(f => {
+    const v = c.centroid[f];
+    const w = Math.min(50, Math.abs(v) / 2.5 * 50);
+    const left = v >= 0 ? 50 : 50 - w;
+    return `<div class="cbar"><div>${FEAT_LABEL[f]}</div>
+      <div class="track"><div class="mid"></div><div class="fill" style="left:${left}%;width:${w}%;background:${FEAT_COLOR[f]}"></div></div>
+      <div class="num" style="text-align:right;color:var(--muted)">${v >= 0 ? "+" : ""}${fmt(v, 1)}</div></div>`;
+  }).join("");
+}
+
+function renderPopulation() {
+  const m = DATA.metrics, pm = m.primary_model, cons = m.consistency;
+  const inj = m.shift_detection_injected, ref = m.shift_detection_clinician_reference;
+  const abl = m.ablation_steadiness, mc = m.moca_check;
+  const dq = DATA.data_quality;
+
+  const clusterCards = DATA.clusters.map(c => `
+    <div class="kbox">
+      <div class="pill" style="background:${CL_HEX[c.id]}">${c.name}</div>
+      <div class="traits">${Math.round(c.share * 100)}% of play blocks</div>
+      <div style="margin-top:8px">${centroidBars(c)}</div>
+    </div>`).join("");
+
+  const kmapRows = Object.entries(pm.k_selection).map(([k, v]) =>
+    `<tr><td>${k}</td><td class="num">${fmt(v.silhouette, 3)}</td><td class="num">${pct(v.min_cluster_share)}</td>
+     <td>${Number(k) === pm.chosen_k ? "chosen" : (Number(k) === 2 ? "not selected (two groups is too coarse)" : "")}</td></tr>`).join("");
+
+  const injRows = Object.entries(inj).map(([k, v]) => `
+    <tr><td>${k === "behavioural_only" ? "Behavioural change (score unchanged)" : "Score-visible change"}</td>
+    <td class="num">${fmt(v.pattern.precision, 2)} / ${fmt(v.pattern.recall, 2)} / <b>${fmt(v.pattern.f1, 2)}</b></td>
+    <td class="num">${fmt(v.score_baseline.precision, 2)} / ${fmt(v.score_baseline.recall, 2)} / <b>${fmt(v.score_baseline.f1, 2)}</b></td></tr>`).join("");
+
+  const refRows = Object.entries(ref.sweep).map(([k, v]) => `
+    <tr><td>${k}× noise${k === "2.0" ? " (primary)" : ""}</td><td class="num">${fmt(v.threshold, 2)}</td><td class="num">${v.true_shifts}</td>
+    <td class="num">${fmt(v.pattern.precision, 2)} / ${fmt(v.pattern.recall, 2)}</td>
+    <td class="num">${fmt(v.score_baseline.precision, 2)} / ${fmt(v.score_baseline.recall, 2)}</td></tr>`).join("");
+
+  const mocaRows = ["pattern_drift_vs_moca_change", "score_drift_vs_moca_change"].map(key => {
+    const lab = key.startsWith("pattern") ? "Pattern drift" : "Score drift";
+    return `<tr><td>${lab}</td>
+      <td class="num">ρ = ${fmt(mc[key].TV.rho, 2)}, p = ${fmt(mc[key].TV.p, 2)}</td>
+      <td class="num">ρ = ${fmt(mc[key].Paper.rho, 2)}, p = ${fmt(mc[key].Paper.p, 2)}</td></tr>`;
+  }).join("");
+
+  const notes = dq.notes.map(n => `<li>${n}</li>`).join("");
+  const excl = Object.entries(dq.excluded).flatMap(([g, o]) => Object.entries(o).map(([r, n]) => `<li>${g}: ${n} row(s), ${r}</li>`)).join("");
+
+  $("#view-pop").innerHTML = `
+    <div class="warnbox">
+      <b>Read this first.</b> The four patterns are stable across resamples and separate play better than the total score does, though the separation is modest. On the real data, the pattern does not yet beat the total score at detecting clinician-rated change, and the sample is small (18 people). Use the patterns as a way to notice change, not as a verdict.
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>Four patterns of play</h3>
+      <p class="sub">Discovered without labels from ${pm.blocks.toLocaleString()} play blocks (one game, one visit, one device each). Bars show how far a pattern sits from the average play: right is higher, left is lower.</p>
+      <div class="grid2">${clusterCards}</div>
+    </div>
+
+    <div class="card">
+      <h3>Does the pattern separate play better than the score?</h3>
+      <p class="sub">Silhouette runs from −1 to 1. Higher means play groups into patterns that are more distinct from one another.</p>
+      <div class="kgrid">
+        <div class="kbox"><div class="kpi-l">Silhouette, patterns</div><div class="kpi">${fmt(pm.silhouette.pattern_clusters, 2)}</div></div>
+        <div class="kbox"><div class="kpi-l">Silhouette, score-only</div><div class="kpi">${fmt(pm.silhouette.score_only_baseline_same_space, 2)}</div><div class="traits">same space, same k</div></div>
+        <div class="kbox"><div class="kpi-l">Stability (bootstrap ARI)</div><div class="kpi">${fmt(pm.stability_bootstrap.ari_mean, 2)}</div><div class="traits">± ${fmt(pm.stability_bootstrap.ari_sd, 2)} over ${pm.stability_bootstrap.n_boot} resamples</div></div>
+        <div class="kbox"><div class="kpi-l">Identity ARI</div><div class="kpi">${fmt(pm.identity_ari, 2)}</div><div class="traits">near 0: patterns are not just people</div></div>
+      </div>
+      <details><summary>Choice of k and robustness</summary>
+        <table style="margin-top:8px"><tr><th>k</th><th>Silhouette</th><th>Smallest cluster</th><th></th></tr>${kmapRows}</table>
+        <p class="note">Ward hierarchical clustering agrees with k-means at ARI ${fmt(pm.ward_agreement_ari, 2)}. The partition is stable across resamples but depends somewhat on method, so treat the exact cluster boundaries as provisional.</p>
+        <p class="note">Steadiness (variability of pace) was tested as an extra feature on Cards and Flags. It did not improve separation (silhouette ${fmt(abl.silhouette_with_steadiness, 2)} with it, ${fmt(abl.silhouette_same_blocks_without_steadiness, 2)} without), so it was left out of the main model. Words has one trial per block, so steadiness cannot be measured there anyway.</p>
+      </details>
+    </div>
+
+    <div class="card">
+      <h3>Within-person consistency</h3>
+      <p class="sub">How often a person's consecutive visits fall in the same pattern, compared with what shuffled visit order would give.</p>
+      <table>
+        <tr><th>Measure</th><th class="num">Observed</th><th class="num">Chance (shuffled)</th><th class="num">Ratio</th></tr>
+        <tr><td>Pattern (cluster label)</td><td class="num">${fmt(cons.pattern_clusters.observed, 2)}</td><td class="num">${fmt(cons.pattern_clusters.null_mean, 2)}</td><td class="num">${fmt(cons.pattern_clusters.ratio, 2)}×</td></tr>
+        <tr><td>Total score (tertile baseline)</td><td class="num">${fmt(cons.score_tertiles.observed, 2)}</td><td class="num">${fmt(cons.score_tertiles.null_mean, 2)}</td><td class="num">${fmt(cons.score_tertiles.ratio, 2)}×</td></tr>
+      </table>
+      <p class="note">On this data the total score is at least as consistent within a person as the pattern label. The pattern label flips more between neighbouring visits, which suggests smoothing (for example a hidden-state model) is worth trying.</p>
+    </div>
+
+    <div class="card">
+      <h3>Shift detection</h3>
+      <p class="sub">Precision / recall / F1. Compared with the total-score baseline using the same detection method.</p>
+      <h4 style="margin:12px 0 4px">A. Controlled test with a known change (${inj.behavioural_only.n_simulations} simulated changes per scenario)</h4>
+      <table>
+        <tr><th>Scenario</th><th class="num">Pattern (P / R / F1)</th><th class="num">Total score (P / R / F1)</th></tr>
+        ${injRows}
+      </table>
+      <p class="note">This is a controlled test: a change is planted at a known visit in real data. It shows the detector can see changes in how play looks that the score misses. It does not show how often such changes happen in practice. When the score itself moves, the pattern detector is less sensitive, because accuracy is only one of three features.</p>
+
+      <h4 style="margin:16px 0 4px">B. Real data, against clinician-rated help level</h4>
+      <table>
+        <tr><th>Reference threshold</th><th class="num">Gap</th><th class="num">True shifts</th><th class="num">Pattern (P / R)</th><th class="num">Score (P / R)</th></tr>
+        ${refRows}
+      </table>
+      <p class="note">Labels come from clinician help ratings, which are independent of the game score. The reference is sparse: at the primary threshold there are only ${ref.primary.true_shifts} labelled shifts across 18 people, so none of these numbers is reliable. This is the main gap for the next study.</p>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>External check against MoCA change</h3>
+        <p class="sub">Spearman correlation with change in MoCA score, one row per measure, n = 18 per arm.</p>
+        <table>
+          <tr><th>Measure</th><th class="num">Cogni-TV arm</th><th class="num">Paper arm</th></tr>
+          ${mocaRows}
+        </table>
+        <p class="note">No association reaches significance. The sample is too small to rule out a moderate relationship.</p>
+      </div>
+      <div class="card">
+        <h3>Data quality</h3>
+        <p class="sub">Every exclusion and correction is logged, not silently applied.</p>
+        <ul style="margin:0;padding-left:18px;font-size:14px">${notes}${excl ? excl : ""}</ul>
+        <p class="note">${dq.blocks.total.toLocaleString()} blocks built, ${dq.blocks.clustered.toLocaleString()} clustered. ${DATA.meta.trials.toLocaleString()} trials from ${DATA.meta.participants} participants.</p>
+      </div>
+    </div>
+  `;
+}
+
+// ------------------------------------------------------------ tabs
+function showTab(which) {
+  const person = which === "person";
+  $("#view-person").classList.toggle("hidden", !person);
+  $("#view-pop").classList.toggle("hidden", person);
+  $("#tab-person").classList.toggle("on", person);
+  $("#tab-pop").classList.toggle("on", !person);
+  $("#list").parentElement.classList.toggle("hidden", !person);
+  $(".wrap").style.gridTemplateColumns = person ? "" : "1fr";
+}
+$("#tab-person").onclick = () => showTab("person");
+$("#tab-pop").onclick = () => showTab("pop");
+
+renderList(state.id);
+renderPerson();
+renderPopulation();
+</script>
+</body>
+</html>

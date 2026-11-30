@@ -1,0 +1,286 @@
+{
+ "primary_model": {
+  "features": [
+   "accuracy",
+   "speed",
+   "effort"
+  ],
+  "blocks": 2438,
+  "k_selection": {
+   "2": {
+    "silhouette": 0.272336038122834,
+    "min_cluster_share": 0.4831829368334701,
+    "inertia": 5278.460195809856
+   },
+   "3": {
+    "silhouette": 0.2496355587301969,
+    "min_cluster_share": 0.31870385561936015,
+    "inertia": 4272.376455797786
+   },
+   "4": {
+    "silhouette": 0.2558947272330242,
+    "min_cluster_share": 0.11279737489745693,
+    "inertia": 3594.761430369234
+   },
+   "5": {
+    "silhouette": 0.2593975448040621,
+    "min_cluster_share": 0.002871205906480722,
+    "inertia": 3163.6245768185227
+   },
+   "6": {
+    "silhouette": 0.2622798933359364,
+    "min_cluster_share": 0.002871205906480722,
+    "inertia": 2760.1048024096453
+   }
+  },
+  "chosen_k": 4,
+  "silhouette": {
+   "pattern_clusters": 0.2558947272330242,
+   "score_only_baseline_same_space": -0.012309778162106428
+  },
+  "stability_bootstrap": {
+   "ari_mean": 0.9053818239923146,
+   "ari_sd": 0.09376801854771806,
+   "n_boot": 50
+  },
+  "ward_agreement_ari": 0.3207002188199837,
+  "identity_ari": 0.01750277572190882,
+  "max_single_participant_share_per_cluster": {
+   "0": 0.15272727272727274,
+   "1": 0.11818181818181818,
+   "2": 0.09400705052878966,
+   "3": 0.12116564417177914
+  },
+  "icc_by_feature": {
+   "accuracy": 0.08547293733662735,
+   "speed": 0.14014945142905064,
+   "effort": 0.04069777205947772
+  },
+  "feature_correlations": {
+   "accuracy": {
+    "accuracy": 1.0,
+    "speed": -0.075,
+    "effort": -0.338
+   },
+   "speed": {
+    "accuracy": -0.075,
+    "speed": 1.0,
+    "effort": 0.236
+   },
+   "effort": {
+    "accuracy": -0.338,
+    "speed": 0.236,
+    "effort": 1.0
+   }
+  }
+ },
+ "ablation_steadiness": {
+  "blocks": 1403,
+  "chosen_k": 3,
+  "silhouette_with_steadiness": 0.24069473240234177,
+  "silhouette_same_blocks_without_steadiness": 0.26799023415488454,
+  "k_table": {
+   "2": {
+    "silhouette": 0.23610506468630477,
+    "min_cluster_share": 0.4483250178189594,
+    "inertia": 4155.038346982401
+   },
+   "3": {
+    "silhouette": 0.24069473240234177,
+    "min_cluster_share": 0.08410548823948681,
+    "inertia": 3552.7956086493923
+   },
+   "4": {
+    "silhouette": 0.2115427641227869,
+    "min_cluster_share": 0.05274411974340699,
+    "inertia": 3118.6765092887226
+   },
+   "5": {
+    "silhouette": 0.21438146346778336,
+    "min_cluster_share": 0.05203136136849608,
+    "inertia": 2751.8378157853895
+   },
+   "6": {
+    "silhouette": 0.21487289162056353,
+    "min_cluster_share": 0.0021382751247327157,
+    "inertia": 2497.9971788022817
+   }
+  },
+  "note": "Cards and Flags only. Words has one trial per block, so steadiness cannot be measured there.",
+  "chosen_k_without_steadiness": 4
+ },
+ "consistency": {
+  "pattern_clusters": {
+   "observed": 0.5909090909090909,
+   "null_mean": 0.5379292929292929,
+   "ratio": 1.0984884048446155,
+   "n_pairs": 198
+  },
+  "score_tertiles": {
+   "observed": 0.7070707070707071,
+   "null_mean": 0.6007474747474747,
+   "ratio": 1.1769849009651276,
+   "n_pairs": 198
+  }
+ },
+ "shift_detection_clinician_reference": {
+  "within_person_sd_of_help": 0.16640615901027886,
+  "sweep": {
+   "1.0": {
+    "threshold": 0.166,
+    "true_shifts": 34,
+    "pattern": {
+     "precision": 0.7272727272727273,
+     "recall": 0.23529411764705882,
+     "f1": 0.3555555555555555,
+     "detected": 11,
+     "true_shifts": 34
+    },
+    "score_baseline": {
+     "precision": 0.8333333333333334,
+     "recall": 0.17647058823529413,
+     "f1": 0.29126213592233013,
+     "detected": 6,
+     "true_shifts": 34
+    }
+   },
+   "1.5": {
+    "threshold": 0.25,
+    "true_shifts": 21,
+    "pattern": {
+     "precision": 0.2727272727272727,
+     "recall": 0.14285714285714285,
+     "f1": 0.18749999999999997,
+     "detected": 11,
+     "true_shifts": 21
+    },
+    "score_baseline": {
+     "precision": 0.5,
+     "recall": 0.19047619047619047,
+     "f1": 0.27586206896551724,
+     "detected": 6,
+     "true_shifts": 21
+    }
+   },
+   "2.0": {
+    "threshold": 0.333,
+    "true_shifts": 6,
+    "pattern": {
+     "precision": 0.09090909090909091,
+     "recall": 0.16666666666666666,
+     "f1": 0.11764705882352942,
+     "detected": 11,
+     "true_shifts": 6
+    },
+    "score_baseline": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": null,
+     "detected": 6,
+     "true_shifts": 6
+    }
+   },
+   "3.0": {
+    "threshold": 0.499,
+    "true_shifts": 1,
+    "pattern": {
+     "precision": 0.09090909090909091,
+     "recall": 1.0,
+     "f1": 0.16666666666666669,
+     "detected": 11,
+     "true_shifts": 1
+    },
+    "score_baseline": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": null,
+     "detected": 6,
+     "true_shifts": 1
+    }
+   }
+  },
+  "primary_multiple": 2.0,
+  "primary": {
+   "threshold": 0.333,
+   "true_shifts": 6,
+   "pattern": {
+    "precision": 0.09090909090909091,
+    "recall": 0.16666666666666666,
+    "f1": 0.11764705882352942,
+    "detected": 11,
+    "true_shifts": 6
+   },
+   "score_baseline": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": null,
+    "detected": 6,
+    "true_shifts": 6
+   }
+  },
+  "visits_with_help": 216
+ },
+ "shift_detection_injected": {
+  "behavioural_only": {
+   "pattern": {
+    "precision": 0.7313432835820896,
+    "recall": 0.735,
+    "f1": 0.7331670822942644,
+    "detected": 201,
+    "true_shifts": 200
+   },
+   "score_baseline": {
+    "precision": 0.379746835443038,
+    "recall": 0.15,
+    "f1": 0.2150537634408602,
+    "detected": 79,
+    "true_shifts": 200
+   },
+   "n_simulations": 200
+  },
+  "score_visible": {
+   "pattern": {
+    "precision": 0.4421052631578947,
+    "recall": 0.21,
+    "f1": 0.2847457627118644,
+    "detected": 95,
+    "true_shifts": 200
+   },
+   "score_baseline": {
+    "precision": 0.9,
+    "recall": 0.315,
+    "f1": 0.4666666666666667,
+    "detected": 70,
+    "true_shifts": 200
+   },
+   "n_simulations": 200
+  }
+ },
+ "moca_check": {
+  "pattern_drift_vs_moca_change": {
+   "Paper": {
+    "rho": -0.35747605526837994,
+    "p": 0.1452821690831933,
+    "n": 18
+   },
+   "TV": {
+    "rho": 0.29180213322784493,
+    "p": 0.24002542570198845,
+    "n": 18
+   }
+  },
+  "score_drift_vs_moca_change": {
+   "Paper": {
+    "rho": 0.02089860015415144,
+    "p": 0.934401586745898,
+    "n": 18
+   },
+   "TV": {
+    "rho": 0.17549665663881067,
+    "p": 0.4860834576872014,
+    "n": 18
+   }
+  },
+  "note": "18 participants per arm. Exploratory only; intervals are wide."
+ }
+}

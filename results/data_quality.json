@@ -1,0 +1,49 @@
+{
+ "files": {
+  "Cards": "CARDS GAME- EXPERIMENTAL GROUP.csv",
+  "Flags": "FLAGS GAME- EXPERIMENTAL GROUP.csv",
+  "Words": "WORDS GAME - EXPERIMENTAL GROUP.csv"
+ },
+ "rows": {
+  "Cards": {
+   "raw": 3339,
+   "kept": 3338
+  },
+  "Flags": {
+   "raw": 1847,
+   "kept": 1846
+  },
+  "Words": {
+   "raw": 1231,
+   "kept": 1231
+  },
+  "total_kept": 6415,
+  "participants": 18
+ },
+ "excluded": {
+  "Cards": {
+   "board size not in {4,8,16,32}": 1
+  },
+  "Flags": {
+   "session outside 1-12": 1
+  },
+  "Words": {}
+ },
+ "notes": [
+  "Cards: 231 row(s) had a participant ID with stray whitespace; IDs were normalised.",
+  "Flags: 1 row(s) with session outside 1-12 (value [77]) excluded; most likely a data-entry error.",
+  "Flags: 1 row(s) with Confianza='0' (not a valid level). Confidence is not used in clustering, so these rows are kept.",
+  "Flags: 25 row(s) with MEDIO='PAPEL' mapped to 'Papel'.",
+  "Words: 1 row(s) with missing nivel_ayuda; help left blank.",
+  "Accuracy is recomputed as correct / (correct + wrong) for every game, rather than taken from the published Tasa_aciertos column. That column matches the recomputed value for Cards 98%, Flags 98% and Words 5% of rows, so the Words column is unreliable."
+ ],
+ "tasa_reproducibility": {
+  "Cards": 0.976,
+  "Flags": 0.98,
+  "Words": 0.052
+ },
+ "blocks": {
+  "total": 2438,
+  "clustered": 2438
+ }
+}
